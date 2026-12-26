@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
 import { test } from 'node:test';
 import hearthis from '../dist/nodes/Hearthis/Hearthis.node.js';
 import trigger from '../dist/nodes/HearthisTrigger/HearthisTrigger.node.js';
 
+const { nodeNameToToolName, NodeHelpers } = createRequire(import.meta.url)('n8n-workflow');
 const node = { name: 'hearthis.at', type: 'n8n-nodes-hearthis.hearthis', typeVersion: 1, position: [0, 0], parameters: {}, id: '1' };
 
 /** Runs the node with the API played by reply(method, url, options); every request is kept. */
@@ -161,4 +163,18 @@ test('the trigger reports new sounds oldest first and starts over for another pr
 	assert.equal(await poll(other, staticData, [sound(9), sound(8)]), null);
 	assert.deepEqual(await poll(other, staticData, [sound(10), sound(9), sound(8)]), ['10']);
 	await assert.rejects(poll({ watch: 'other', profile: '' }, {}, []), /Enter the name or the link/);
+});
+
+test('the automatic name of every tool survives the tool test of n8n', () => {
+	// n8n names the tool with nodeNameToToolName(), its test dialog only replaces spaces: any other character finds no tool.
+	const description = { ...new hearthis.Hearthis().description, name: 'hearthisTool', outputs: ['ai_tool'] };
+	const names = [];
+	for (const property of description.properties.filter((entry) => entry.name === 'operation')) {
+		for (const resource of property.displayOptions.show.resource) {
+			for (const { value } of property.options) names.push(NodeHelpers.makeNodeName({ resource, operation: value }, description));
+		}
+	}
+	assert.ok(names.length >= 10, String(names.length));
+	assert.ok(names.includes('Get many sounds in hearthis'), names.join(', '));
+	for (const name of names) assert.equal(name.replaceAll(' ', '_'), nodeNameToToolName(name));
 });

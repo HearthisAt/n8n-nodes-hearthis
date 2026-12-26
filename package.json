@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-hearthis",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Upload, edit and find sounds on hearthis.at, and start workflows when a new sound comes out",
 	"license": "MIT",
 	"homepage": "https://hearthis.at/api/",

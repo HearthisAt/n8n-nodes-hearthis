@@ -55,7 +55,7 @@ export class Hearthis implements INodeType {
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description: 'Upload, edit and find sounds on hearthis.at',
-		defaults: { name: 'hearthis.at' },
+		defaults: { name: 'hearthis' },
 		usableAsTool: true,
 		inputs: [NodeConnectionTypes.Main],
 		outputs: [NodeConnectionTypes.Main],
