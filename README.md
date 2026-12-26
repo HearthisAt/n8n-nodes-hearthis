@@ -12,7 +12,7 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 
 ## Operations
 
-**hearthis.at Trigger** starts a workflow when a new public sound comes out, on your own profile or on any other. n8n checks at the interval you set. A sound you uploaded earlier as private counts when you publish it.
+**hearthis.at Trigger** starts a workflow when a new public sound comes out, on your own profile or on any other. n8n checks at the interval you set. The first check after you activate the workflow sets the starting point, so with a long interval, sounds that come out before it are not reported. A sound you uploaded earlier as private counts when you publish it.
 
 **hearthis.at**
 
