@@ -1,0 +1,54 @@
+{
+	"name": "n8n-nodes-hearthis",
+	"version": "0.1.0",
+	"description": "Upload, edit and find sounds on hearthis.at, and start workflows when a new sound comes out",
+	"license": "MIT",
+	"homepage": "https://hearthis.at/api/",
+	"keywords": [
+		"n8n-community-node-package"
+	],
+	"author": {
+		"name": "hearthis.at",
+		"url": "https://hearthis.at/",
+		"email": "contact@hearthis.at"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/HearthisAt/n8n-nodes-hearthis.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease",
+		"test": "node --test test/*.test.mjs"
+	},
+	"files": [
+		"dist",
+		"!dist/tsconfig.tsbuildinfo"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/HearthisApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Hearthis/Hearthis.node.js",
+			"dist/nodes/HearthisTrigger/HearthisTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"release-it": "21.2.0",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
